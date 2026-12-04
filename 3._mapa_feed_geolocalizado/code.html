@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Geolocalizado — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between relative overflow-hidden select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Status Bar e Header Padronizado -->
+  <header class="absolute top-0 left-0 right-0 z-20 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Header Principal da Seção com Notificações -->
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-md bg-primary text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary leading-tight">Mapa do Bairro</h1>
+          <p class="text-body-sm text-text-secondary">Jardim das Flores • 14 alertas ativos</p>
+        </div>
+      </div>
+      <a href="../notificacoes/CentralNotificacoes.html" class="relative p-2 rounded-md bg-light-surface-variant text-text-primary hover:bg-light-outline/50 transition-colors" aria-label="Notificações">
+        <span class="material-symbols-outlined text-xl">notifications</span>
+        <span class="absolute 1 top-1.5 right-1.5 w-2.5 h-2.5 bg-secondary rounded-full border-2 border-white"></span>
+      </a>
+    </div>
+
+    <!-- Barra de Pesquisa Superior no Mapa com Botão de Filtros Ativo -->
+    <div class="mt-3 relative flex items-center">
+      <span class="material-symbols-outlined absolute left-3 text-text-secondary text-xl">search</span>
+      <input type="text" id="map-search-input" oninput="searchMapAddress(this.value)" placeholder="Buscar rua, praça ou tipo de ocorrência..." class="h-11 pl-10 pr-10 w-full rounded-md border border-light-outline bg-background text-text-primary text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none shadow-inner">
+      <!-- Botão de Ajuste e Filtro do Mapa (tune) -->
+      <button type="button" onclick="toggleMapFilterModal()" class="absolute right-2.5 p-1 text-text-secondary hover:text-primary transition-colors" aria-label="Filtrar marcadores do mapa" title="Filtrar por categoria e status">
+        <span class="material-symbols-outlined text-xl">tune</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Simulação de Mapa Interativo (Ocupando a maior parte da tela) -->
+  <main class="w-full h-[884px] relative bg-slate-200 overflow-hidden pt-36 pb-20" data-stitch-vh="h-[884px]===h-screen">
+    <!-- SVG Vetorial do Mapa do Bairro com Vias e Quarteirões -->
+    <svg class="w-full h-full object-cover" viewBox="0 0 400 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fundo e Parques Urbanos -->
+      <rect width="400" height="700" fill="#E8ECEF"></rect>
+      <!-- Praça / Área Verde -->
+      <path d="M 60 220 C 60 200, 180 200, 180 260 C 180 320, 90 340, 60 300 Z" fill="#D8F3DC" stroke="#B7E4C7" stroke-width="2"></path>
+      <text x="90" y="270" fill="#2D6A4F" font-size="11" font-weight="600" font-family="Inter">Praça das Árvores</text>
+
+      <!-- Ruas e Avenidas Principais -->
+      <path d="M 0 180 L 400 240" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></path>
+      <path d="M 0 180 L 400 240" stroke="#D0D7DE" stroke-width="1" stroke-dasharray="6 6"></path>
+      <text x="210" y="205" fill="#6C757D" font-size="10" font-weight="600" font-family="Inter" transform="rotate(8 210 205)">Av. Central</text>
+
+      <path d="M 120 80 L 160 700" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+      <path d="M 280 80 L 250 700" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"></path>
+      <path d="M 30 420 L 380 400" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"></path>
+      <text x="180" y="415" fill="#6C757D" font-size="10" font-weight="600" font-family="Inter">Rua das Flores</text>
+
+      <path d="M 40 560 L 370 570" stroke="#FFFFFF" stroke-width="12"></path>
+
+      <!-- Blocos Residenciais / Comerciais -->
+      <rect x="200" y="250" width="70" height="60" rx="6" fill="#F1F3F5" stroke="#DEE2E6"></rect>
+      <rect x="290" y="260" width="80" height="80" rx="6" fill="#F1F3F5" stroke="#DEE2E6"></rect>
+      <rect x="50" y="450" width="80" height="90" rx="6" fill="#F1F3F5" stroke="#DEE2E6"></rect>
+      <rect x="150" y="440" width="90" height="70" rx="6" fill="#F1F3F5" stroke="#DEE2E6"></rect>
+      <rect x="260" y="430" width="90" height="80" rx="6" fill="#F1F3F5" stroke="#DEE2E6"></rect>
+
+      <!-- Rio / Córrego Comunitário -->
+      <path d="M 390 100 Q 320 220 370 380 T 360 680" stroke="#A2D2FF" stroke-width="12" fill="none" opacity="0.8"></path>
+    </svg>
+
+    <!-- Marcadores Coloridos de Ocorrências no Mapa -->
+    <!-- Marcador 1: Buraco / Infraestrutura (Laranja Alerta) -->
+    <div id="marker-buraco" class="absolute top-[280px] left-[175px] z-10 flex flex-col items-center cursor-pointer group" onclick="document.getElementById(&#39;card-preview-map&#39;).classList.remove(&#39;hidden&#39;)">
+      <div class="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center shadow-lg border-2 border-white ring-4 ring-secondary/20 transition-transform transform group-hover:scale-110">
+        <span class="material-symbols-outlined text-xl">construction</span>
+      </div>
+      <span class="mt-1 px-2 py-0.5 rounded-md bg-primary text-white text-[10px] font-bold shadow-md">Buraco</span>
+    </div>
+
+    <!-- Marcador 2: Iluminação Pública (Amarelo / Âmbar) -->
+    <div id="marker-luz" class="absolute top-[370px] left-[70px] z-10 flex flex-col items-center cursor-pointer">
+      <div class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-lg border-2 border-white ring-4 ring-amber-500/20">
+        <span class="material-symbols-outlined text-lg">lightbulb</span>
+      </div>
+      <span class="mt-1 px-1.5 py-0.5 rounded-md bg-white text-text-primary text-[10px] font-semibold border border-light-outline shadow">Luz Apagada</span>
+    </div>
+
+    <!-- Marcador 3: Evento Cultural Comunitário (Verde) -->
+    <div id="marker-evento" class="absolute top-[230px] left-[110px] z-10 flex flex-col items-center cursor-pointer">
+      <div class="w-9 h-9 rounded-full bg-success text-white flex items-center justify-center shadow-lg border-2 border-white ring-4 ring-success/20">
+        <span class="material-symbols-outlined text-lg">celebration</span>
+      </div>
+      <span class="mt-1 px-1.5 py-0.5 rounded-md bg-white text-text-primary text-[10px] font-semibold border border-light-outline shadow">Feira Livre</span>
+    </div>
+
+    <!-- Marcador 4: Ponto de Coleta e Limpeza (Azul Petróleo) -->
+    <div id="marker-limpeza" class="absolute top-[490px] left-[260px] z-10 flex flex-col items-center cursor-pointer">
+      <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center shadow-lg border-2 border-white">
+        <span class="material-symbols-outlined text-lg">delete_sweep</span>
+      </div>
+      <span class="mt-1 px-1.5 py-0.5 rounded-md bg-white text-text-primary text-[10px] font-semibold border border-light-outline shadow">Entulho</span>
+    </div>
+
+    <!-- Marcador de Posição Atual do Usuário (GPS) -->
+    <div class="absolute top-[340px] left-[230px] z-10 flex items-center justify-center">
+      <div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-md relative">
+        <div class="absolute -inset-2 bg-blue-500/30 rounded-full animate-ping"></div>
+      </div>
+    </div>
+
+    <!-- Card de Pré-visualização Flutuante de Ocorrência Selecionada no Mapa (Ajustado para cima e liberando o FAB +) -->
+    <div id="card-preview-map" class="absolute bottom-44 left-4 right-20 z-20 bg-surface rounded-md border border-light-outline p-3 shadow-xl transition-all">
+      <div class="flex items-start gap-2.5">
+        <div class="w-12 h-12 rounded-md bg-light-surface-variant flex-shrink-0 flex items-center justify-center text-secondary overflow-hidden border border-light-outline">
+          <span class="material-symbols-outlined text-2xl">warning</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-semibold">Em análise</span>
+            <button onclick="document.getElementById(&#39;card-preview-map&#39;).classList.add(&#39;hidden&#39;)" class="text-text-secondary hover:text-text-primary p-0.5" aria-label="Fechar pré-visualização">
+              <span class="material-symbols-outlined text-base">close</span>
+            </button>
+          </div>
+          <h4 class="font-headline text-subhead-md text-text-primary mt-0.5 truncate">Buraco na Av. Central</h4>
+          <p class="text-body-sm text-text-secondary flex items-center gap-1 text-[11px] truncate">
+            <span class="material-symbols-outlined text-xs">location_on</span> Rua das Flores com Av. Central
+          </p>
+          <div class="mt-1.5 flex items-center justify-between pt-1 border-t border-light-outline/60 text-[11px]">
+            <span class="text-primary font-semibold">32 apoios</span>
+            <a href="../detalhe-ocorrencia/DetalheOcorrencia.html" class="font-semibold text-secondary hover:underline flex items-center gap-0.5">
+              Ver relato <span class="material-symbols-outlined text-xs">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão Flutuante (FAB) com ícone '+' para registrar nova ocorrência (Laranja Vibrante #E63946) -->
+    <a href="../criar-ocorrencia/NovaOcorrencia.html" aria-label="Registrar nova ocorrência" class="absolute bottom-24 right-4 z-30 w-14 h-14 rounded-full bg-secondary text-white flex items-center justify-center shadow-lg shadow-secondary/40 transition-transform active:scale-95 hover:brightness-105">
+      <span class="material-symbols-outlined text-3xl font-bold">add</span>
+    </a>
+
+    <!-- Modal / Gaveta de Filtros Avançados do Mapa (Acionado pelo botão tune) -->
+    <div id="modal-map-filters" class="hidden absolute top-36 left-4 right-4 z-30 bg-surface rounded-md border border-light-outline p-4 shadow-2xl animate-fadeIn">
+      <div class="flex items-center justify-between pb-2.5 border-b border-light-outline/70">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-primary text-xl">tune</span>
+          <h3 class="font-headline text-subhead-md text-primary font-bold">Filtrar Marcadores do Mapa</h3>
+        </div>
+        <button type="button" onclick="toggleMapFilterModal()" class="text-text-secondary hover:text-text-primary p-0.5">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <!-- Categorias de Ocorrência para exibir no mapa -->
+      <div class="py-3 flex flex-col gap-2">
+        <p class="text-xs font-bold text-text-secondary uppercase">Exibir Categorias</p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="flex items-center gap-2 p-2 rounded-md bg-light-surface-variant cursor-pointer hover:bg-slate-200 transition-colors">
+            <input type="checkbox" id="filter-buraco" checked onchange="toggleMarkerCategory(&#39;marker-buraco&#39;, this.checked)" class="rounded text-primary focus:ring-primary">
+            <span class="font-medium text-text-primary">Buracos / Asfalto</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-md bg-light-surface-variant cursor-pointer hover:bg-slate-200 transition-colors">
+            <input type="checkbox" id="filter-luz" checked onchange="toggleMarkerCategory(&#39;marker-luz&#39;, this.checked)" class="rounded text-primary focus:ring-primary">
+            <span class="font-medium text-text-primary">Iluminação Pública</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-md bg-light-surface-variant cursor-pointer hover:bg-slate-200 transition-colors">
+            <input type="checkbox" id="filter-evento" checked onchange="toggleMarkerCategory(&#39;marker-evento&#39;, this.checked)" class="rounded text-primary focus:ring-primary">
+            <span class="font-medium text-text-primary">Eventos e Feiras</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-md bg-light-surface-variant cursor-pointer hover:bg-slate-200 transition-colors">
+            <input type="checkbox" id="filter-limpeza" checked onchange="toggleMarkerCategory(&#39;marker-limpeza&#39;, this.checked)" class="rounded text-primary focus:ring-primary">
+            <span class="font-medium text-text-primary">Limpeza e Entulho</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Raio de Distância do Bairro -->
+      <div class="pt-2 border-t border-light-outline/70">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-bold text-text-secondary uppercase">Raio de Visualização</span>
+          <span id="radius-val" class="font-bold text-primary">Até 2 km</span>
+        </div>
+        <input type="range" min="1" max="10" value="2" oninput="document.getElementById(&#39;radius-val&#39;).innerText = &#39;Até &#39; + this.value + &#39; km&#39;" class="w-full accent-primary h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+      </div>
+
+      <div class="mt-4 flex items-center gap-2">
+        <button type="button" onclick="resetMapFilters()" class="h-10 flex-1 rounded-md border border-light-outline text-text-secondary text-xs font-semibold hover:bg-light-surface-variant transition-colors">
+          Limpar Filtros
+        </button>
+        <button type="button" onclick="toggleMapFilterModal()" class="h-10 flex-1 rounded-md bg-primary text-white text-xs font-semibold shadow-xs hover:opacity-95 transition-all">
+          Aplicar Filtros
+        </button>
+      </div>
+    </div>
+
+    <!-- Botão de Centralizar GPS -->
+    <button type="button" class="absolute bottom-40 right-4 z-20 w-10 h-10 rounded-md bg-surface text-text-primary border border-light-outline flex items-center justify-center shadow-md active:bg-light-surface-variant" aria-label="Centralizar minha localização">
+      <span class="material-symbols-outlined text-xl text-primary">my_location</span>
+    </button>
+  </main>
+
+  <!-- Barra de Navegação Inferior (Bottom Navigation Bar com nova sequência) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-2 py-1.5 flex items-center justify-around shadow-md">
+    <!-- Item 1: Ocorrências / Relatos -->
+    <a href="../ocorrencias/RelatosComunidade.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">campaign</span>
+      <span class="text-[11px] mt-0.5">Relatos</span>
+    </a>
+
+    <!-- Item 2: Mapa (Ativo) -->
+    <a href="../mapa/FeedGeolocalizado.html" class="flex flex-col items-center py-1 px-3 rounded-md text-primary font-bold">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">map</span>
+      <span class="text-[11px] mt-0.5">Mapa</span>
+    </a>
+
+    <!-- Item 3: Enquetes -->
+    <a href="../enquetes/ParticipacaoCidada.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">how_to_vote</span>
+      <span class="text-[11px] mt-0.5">Enquetes</span>
+    </a>
+
+    <!-- Item 4: Contatos Úteis / Emergência -->
+    <a href="../emergencia/ContatosUteis.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-secondary transition-colors">
+      <span class="material-symbols-outlined text-2xl">emergency</span>
+      <span class="text-[11px] mt-0.5">Úteis</span>
+    </a>
+
+    <!-- Item 5: Perfil -->
+    <a href="../perfil/PerfilUsuario.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">person</span>
+      <span class="text-[11px] mt-0.5">Perfil</span>
+    </a>
+  <script>
+    function toggleMapFilterModal() {
+      const modal = document.getElementById('modal-map-filters');
+      modal.classList.toggle('hidden');
+    }
+
+    function toggleMarkerCategory(markerId, isVisible) {
+      const marker = document.getElementById(markerId);
+      if (marker) {
+        if (isVisible) {
+          marker.classList.remove('hidden');
+        } else {
+          marker.classList.add('hidden');
+        }
+      }
+    }
+
+    function resetMapFilters() {
+      const checkboxes = ['filter-buraco', 'filter-luz', 'filter-evento', 'filter-limpeza'];
+      checkboxes.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = true;
+      });
+      ['marker-buraco', 'marker-luz', 'marker-evento', 'marker-limpeza'].forEach(mId => {
+        const marker = document.getElementById(mId);
+        if (marker) marker.classList.remove('hidden');
+      });
+      toggleMapFilterModal();
+    }
+
+    function searchMapAddress(query) {
+      const term = query.toLowerCase().trim();
+      if (!term) {
+        document.getElementById('card-preview-map').classList.add('hidden');
+        return;
+      }
+      if (term.includes('buraco') || term.includes('flores') || term.includes('central')) {
+        document.getElementById('card-preview-map').classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+
+</nav></body></html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Padronizado com botão de voltar contextual -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button onclick="window.history.back()" class="p-1 rounded-md text-text-secondary hover:text-text-primary" aria-label="Voltar">
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary">Notificações</h1>
+          <p class="text-body-sm text-text-secondary">Alertas e atualizações do bairro</p>
+        </div>
+      </div>
+      <button type="button" class="text-label-sm font-semibold text-primary hover:text-secondary px-2 py-1 rounded-md">
+        Marcar lidas
+      </button>
+    </div>
+  </header>
+
+  <!-- Lista Cronológica de Notificações Dividida em "Hoje" e "Esta Semana" -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-5 max-w-md mx-auto w-full">
+
+    <!-- Seção Hoje -->
+    <section>
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-headline text-subhead-md text-primary font-bold uppercase tracking-wider text-xs">Hoje</h2>
+        <span class="text-xs text-secondary font-semibold">2 novas</span>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Notificação 1: Alerta de Segurança (Ícone Diferenciado) -->
+        <article class="bg-surface rounded-md border border-red-200 p-3.5 shadow-xs flex items-start gap-3 relative overflow-hidden">
+          <div class="w-10 h-10 rounded-md bg-red-100 text-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-2xl">security</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-red-50 text-secondary text-[10px] font-bold">Alerta de Segurança</span>
+              <span class="text-[11px] text-text-secondary">há 20 min</span>
+            </div>
+            <h3 class="font-headline text-subhead-md text-text-primary mt-1">Guarda Municipal reforça patrulhamento</h3>
+            <p class="text-body-sm text-text-secondary mt-0.5">Ronda especial iniciada na Praça das Árvores após solicitação dos moradores no aplicativo.</p>
+          </div>
+        </article>
+
+        <!-- Notificação 2: Atualização de Ocorrência Seguidade (Ícone Diferenciado) -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-start gap-3">
+          <div class="w-10 h-10 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-2xl">update</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[10px] font-bold">Sua Ocorrência #8492</span>
+              <span class="text-[11px] text-text-secondary">há 2h</span>
+            </div>
+            <h3 class="font-headline text-subhead-md text-text-primary mt-1">Equipe técnica enviada ao local</h3>
+            <p class="text-body-sm text-text-secondary mt-0.5">A Secretaria de Obras agendou vistoria para o buraco na Rua das Acácias para hoje às 14h.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Seção Esta Semana -->
+    <section>
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-headline text-subhead-md text-text-secondary font-bold uppercase tracking-wider text-xs">Esta Semana</h2>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Notificação 3: Aviso da Prefeitura (Ícone Diferenciado) -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-start gap-3 opacity-90">
+          <div class="w-10 h-10 rounded-md bg-blue-100 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-2xl">account_balance</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-blue-50 text-primary text-[10px] font-bold">Aviso Oficial da Prefeitura</span>
+              <span class="text-[11px] text-text-secondary">ontem</span>
+            </div>
+            <h3 class="font-headline text-subhead-md text-text-primary mt-1">Campanha de Vacinação Antirrábica no Bairro</h3>
+            <p class="text-body-sm text-text-secondary mt-0.5">Neste sábado, das 08h às 17h no Posto de Saúde Central. Leve cães e gatos.</p>
+          </div>
+        </article>
+
+        <!-- Notificação 4: Enquete Concluída -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-start gap-3 opacity-90">
+          <div class="w-10 h-10 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-2xl">task_alt</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-bold">Enquete Finalizada</span>
+              <span class="text-[11px] text-text-secondary">3 dias atrás</span>
+            </div>
+            <h3 class="font-headline text-subhead-md text-text-primary mt-1">Praça das Árvores foi a vencedora da votação!</h3>
+            <p class="text-body-sm text-text-secondary mt-0.5">Com 54% dos votos da comunidade, a reforma terá início no dia 15 deste mês.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Estado Vazio Conforme Especificação Rigorosa do Usuário:
+         "Estado Vazio: 'Você está em dia com as novidades!'" -->
+    <section class="mt-4 p-6 bg-surface rounded-md border border-dashed border-light-outline text-center flex flex-col items-center">
+      <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+        <span class="material-symbols-outlined text-2xl">done_all</span>
+      </div>
+      <p class="font-headline text-subhead-lg text-text-primary font-semibold">
+        Você está em dia com as novidades!
+      </p>
+      <p class="text-body-sm text-text-secondary mt-1">
+        Não há alertas pendentes para o Jardim das Flores no momento.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Barra de Navegação Inferior (Bottom Navigation Bar com nova sequência) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-2 py-1.5 flex items-center justify-around shadow-md">
+    <!-- Item 1: Ocorrências / Relatos -->
+    <a href="../ocorrencias/RelatosComunidade.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">campaign</span>
+      <span class="text-[11px] mt-0.5">Relatos</span>
+    </a>
+    <!-- Item 2: Mapa -->
+    <a href="../mapa/FeedGeolocalizado.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">map</span>
+      <span class="text-[11px] mt-0.5">Mapa</span>
+    </a>
+    <!-- Item 3: Enquetes -->
+    <a href="../enquetes/ParticipacaoCidada.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">how_to_vote</span>
+      <span class="text-[11px] mt-0.5">Enquetes</span>
+    </a>
+    <!-- Item 4: Contatos Úteis / Emergência -->
+    <a href="../emergencia/ContatosUteis.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-secondary transition-colors">
+      <span class="material-symbols-outlined text-2xl">emergency</span>
+      <span class="text-[11px] mt-0.5">Úteis</span>
+    </a>
+    <!-- Item 5: Perfil -->
+    <a href="../perfil/PerfilUsuario.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">person</span>
+      <span class="text-[11px] mt-0.5">Perfil</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

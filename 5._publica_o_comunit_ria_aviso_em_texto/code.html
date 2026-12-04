@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicação Comunitária — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Status Bar e Header Obrigatório: Cancelar à esquerda, Título Central e Publicar destacado em Laranja à direita -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <!-- Botão Cancelar à esquerda -->
+      <a href="../ocorrencias/RelatosComunidade.html" class="text-label-md font-semibold text-text-secondary hover:text-text-primary px-2 py-1 rounded-md">
+        Cancelar
+      </a>
+
+      <!-- Título Central -->
+      <div class="text-center flex-1">
+        <h1 class="font-headline text-headline-md text-primary">Novo Comunicado</h1>
+        <p class="text-[11px] text-text-secondary font-medium">Sem marcação de mapa</p>
+      </div>
+
+      <!-- Botão Principal 'Publicar' destacado em Laranja #E63946 com border-radius 12px à direita -->
+      <button id="btn-publish-text" type="button" onclick="simulatePublishText()" class="h-10 px-4 rounded-md bg-secondary text-white font-headline text-label-md flex items-center justify-center transition-all duration-state-change hover:brightness-105 active:scale-95 shadow-sm">
+        <span id="btn-label-text" data-design-text-token="label-md">Publicar</span>
+        <svg id="btn-spinner-text" class="hidden animate-spin h-4 w-4 text-white ml-1.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal da Tela de Publicação Somente Texto -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-4 max-w-md mx-auto w-full">
+
+    <!-- Card de Identificação do Autor Morador -->
+    <section class="bg-surface rounded-md border border-light-outline p-3.5 flex items-center justify-between shadow-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-primary text-white flex items-center justify-center font-bold">
+          <span class="material-symbols-outlined text-2xl">person</span>
+        </div>
+        <div>
+          <p class="font-headline text-subhead-md text-text-primary">Carlos Eduardo Mendes</p>
+          <p class="text-body-sm text-text-secondary">Publicando para: <strong>Todo o Bairro</strong></p>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+        Morador Verificado
+      </span>
+    </section>
+
+    <!-- Seleção de Tema / Categoria de Texto Livre com Chips de 12px -->
+    <section>
+      <label class="block text-label-md font-semibold text-text-primary mb-2">Tema do Comunicado</label>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4">
+        <!-- Chip 1: Aviso Geral (Ativo) -->
+        <button type="button" onclick="selectTopic(this, &#39;aviso&#39;)" class="topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-primary text-white flex items-center gap-2 font-headline text-subhead-md shadow-xs border border-primary">
+          <span class="material-symbols-outlined text-lg">campaign</span>
+          <span>Aviso Geral</span>
+        </button>
+
+        <!-- Chip 2: Doação & Solidariedade -->
+        <button type="button" onclick="selectTopic(this, &#39;solidariedade&#39;)" class="topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-surface border border-light-outline text-text-primary flex items-center gap-2 font-headline text-subhead-md hover:bg-light-surface-variant transition-all">
+          <span class="material-symbols-outlined text-lg text-text-secondary">volunteer_activism</span>
+          <span>Solidariedade / Doação</span>
+        </button>
+
+        <!-- Chip 3: Achados e Perdidos -->
+        <button type="button" onclick="selectTopic(this, &#39;achados&#39;)" class="topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-surface border border-light-outline text-text-primary flex items-center gap-2 font-headline text-subhead-md hover:bg-light-surface-variant transition-all">
+          <span class="material-symbols-outlined text-lg text-text-secondary">search_check</span>
+          <span>Achados e Perdidos</span>
+        </button>
+
+        <!-- Chip 4: Reunião de Moradores -->
+        <button type="button" onclick="selectTopic(this, &#39;reuniao&#39;)" class="topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-surface border border-light-outline text-text-primary flex items-center gap-2 font-headline text-subhead-md hover:bg-light-surface-variant transition-all">
+          <span class="material-symbols-outlined text-lg text-text-secondary">groups</span>
+          <span>Reunião / Condomínio</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Campo de Título da Mensagem -->
+    <section>
+      <label class="block text-label-md font-semibold text-text-primary mb-1.5">
+        Título do Comunicado
+      </label>
+      <input type="text" id="input-title" oninput="validateTextPost()" placeholder="Ex: Campanha do agasalho 2026 / Gatinho encontrado" value="Aviso aos vizinhos sobre poda comunitária de galhos no sábado" class="h-12 px-4 w-full rounded-md border border-light-outline bg-surface text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+    </section>
+
+    <!-- Campo de Texto Principal (Livre, Sem Exigência de Mapa) -->
+    <section>
+      <label class="block text-label-md font-semibold text-text-primary mb-1.5">
+        Mensagem para os Vizinhos
+      </label>
+      <textarea id="textarea-post" rows="6" oninput="validateTextPost()" placeholder="Escreva sua mensagem ou comunicado. Não é necessário indicar endereço ou ponto no mapa..." class="w-full p-4 rounded-md border border-light-outline bg-surface text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none shadow-inner leading-relaxed">Olá vizinhos, neste sábado pela manhã nos reuniremos para organizar o mutirão de recolhimento de galhos secos e limpeza preventiva da nossa rua antes do período chuvoso. Quem puder contribuir com sacos reforçados ou ferramentas será muito bem-vindo!</textarea>
+      <div class="flex items-center justify-between mt-1 text-xs text-text-secondary">
+        <span>Publicação visível instantaneamente no mural de relatos.</span>
+        <span id="char-counter">298/800</span>
+      </div>
+    </section>
+
+    <!-- Card Informativo de Utilidade Pública -->
+    <section class="bg-blue-50/70 border border-blue-200 rounded-md p-3.5 flex items-start gap-3 text-primary">
+      <span class="material-symbols-outlined text-xl text-primary mt-0.5">info</span>
+      <p class="text-body-sm leading-snug">
+        Publicações de texto livre são ideais para recados, avisos de vizinhança e mutirões. Se você precisa relatar um buraco ou lâmpada queimada para a Prefeitura, utilize a tela de <strong>Criação de Ocorrência com Mapa</strong>.
+      </p>
+    </section>
+
+    <!-- Alternância de Anonimato: Toggle switch com border-radius 12px -->
+    <section class="bg-surface rounded-md border border-light-outline p-3.5 flex items-center justify-between shadow-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-light-surface-variant text-text-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">visibility_off</span>
+        </div>
+        <div>
+          <p class="font-headline text-subhead-md text-text-primary">Publicar anonimamente</p>
+          <p class="text-body-sm text-text-secondary">Oculta seu nome e mostra apenas &#34;Morador Local&#34;.</p>
+        </div>
+      </div>
+
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" class="sr-only peer">
+        <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+      </label>
+    </section>
+
+  </main>
+
+  <!-- Modal de Confirmação de Envio com Redirecionamento -->
+  <div id="modal-sucesso-texto" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-5 hidden animate-fadeIn">
+    <div class="bg-surface rounded-md max-w-sm w-full p-6 text-center shadow-2xl flex flex-col items-center border border-light-outline">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-3xl font-bold">check_circle</span>
+      </div>
+      <h3 class="font-headline text-headline-md text-primary">Comunicado publicado!</h3>
+      <p class="text-body-md text-text-secondary mt-2">
+        Sua mensagem já está disponível no feed comunitário do bairro.
+      </p>
+      <a href="../ocorrencias/RelatosComunidade.html" class="mt-6 w-full h-12 rounded-md bg-primary text-white font-headline text-subhead-lg flex items-center justify-center shadow-md hover:brightness-105">
+        Ver no Feed de Relatos
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function selectTopic(button, topicType) {
+      document.querySelectorAll('.topic-chip').forEach(btn => {
+        btn.className = 'topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-surface border border-light-outline text-text-primary flex items-center gap-2 font-headline text-subhead-md hover:bg-light-surface-variant transition-all';
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.classList.add('text-text-secondary');
+      });
+
+      button.className = 'topic-chip flex-shrink-0 h-10 px-4 rounded-md bg-primary text-white flex items-center gap-2 font-headline text-subhead-md shadow-xs border border-primary';
+      const activeIcon = button.querySelector('.material-symbols-outlined');
+      if (activeIcon) activeIcon.classList.remove('text-text-secondary');
+
+      // Adapta título e mensagem de exemplo de acordo com o tema selecionado
+      const titleInput = document.getElementById('input-title');
+      const textInput = document.getElementById('textarea-post');
+
+      if (topicType === 'solidariedade') {
+        titleInput.value = 'Campanha de Doação de Agasalhos e Alimentos';
+        textInput.value = 'Vizinhos, estamos arrecadando doações na associação do bairro para as famílias locais. Aceitamos roupas, calçados e cestas básicas.';
+      } else if (topicType === 'achados') {
+        titleInput.value = 'Chaves encontradas na Praça das Árvores';
+        textInput.value = 'Encontrei um molho de chaves com chaveiro azul próximo ao banco de madeira da praça. Favor entrar em contato para retirar.';
+      } else if (topicType === 'reuniao') {
+        titleInput.value = 'Reunião de Moradores: Segurança e Manutenção';
+        textInput.value = 'Convidamos todos os vizinhos da rua para nossa reunião mensal neste sábado às 16h para debater melhorias urbanas.';
+      } else {
+        titleInput.value = 'Aviso aos vizinhos sobre poda comunitária de galhos no sábado';
+        textInput.value = 'Olá vizinhos, neste sábado pela manhã nos reuniremos para organizar o mutirão de recolhimento de galhos secos e limpeza preventiva da nossa rua antes do período chuvoso.';
+      }
+
+      validateTextPost();
+    }
+
+    function validateTextPost() {
+      const text = document.getElementById('textarea-post').value.trim();
+      const title = document.getElementById('input-title').value.trim();
+      const btn = document.getElementById('btn-publish-text');
+      document.getElementById('char-counter').innerText = `${text.length}/800`;
+
+      if (text.length >= 10 && title.length >= 3) {
+        btn.disabled = false;
+        btn.className = 'h-10 px-4 rounded-md bg-secondary text-white font-headline text-label-md flex items-center justify-center transition-all duration-state-change hover:brightness-105 active:scale-95 shadow-sm';
+      } else {
+        btn.disabled = true;
+        btn.className = 'h-10 px-4 rounded-md bg-slate-300 text-slate-500 font-headline text-label-md flex items-center justify-center cursor-not-allowed';
+      }
+    }
+
+    function simulatePublishText() {
+      const btn = document.getElementById('btn-publish-text');
+      const label = document.getElementById('btn-label-text');
+      const spinner = document.getElementById('btn-spinner-text');
+
+      label.innerText = 'Publicando...';
+      spinner.classList.remove('hidden');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        window.location.href = '../confirmacao-envio/SucessoEnvio.html';
+      }, 900);
+    }
+
+    validateTextPost();
+  </script>
+
+
+
+</body></html>

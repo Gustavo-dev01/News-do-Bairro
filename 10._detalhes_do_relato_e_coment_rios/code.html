@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes da Ocorrência — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Contextual Padronizado -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <!-- Botão Voltar -->
+      <a href="../ocorrencias/RelatosComunidade.html" class="p-1 rounded-md text-text-secondary hover:text-text-primary" aria-label="Voltar para relatos">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </a>
+
+      <div class="text-center flex-1">
+        <h1 class="font-headline text-headline-md text-primary">Relato #8492</h1>
+        <p class="text-[11px] text-text-secondary font-medium">Protocolo Oficial da Prefeitura</p>
+      </div>
+
+      <!-- Botão Compartilhar -->
+      <button type="button" class="p-1.5 rounded-md text-text-secondary hover:text-text-primary" aria-label="Compartilhar relato">
+        <span class="material-symbols-outlined text-xl">share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal do Relato -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-4 max-w-md mx-auto w-full">
+
+    <!-- Card de Cabeçalho do Relato -->
+    <article class="bg-surface rounded-md border border-light-outline p-4 shadow-sm flex flex-col gap-3">
+      <!-- Status Badge e Tempo -->
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
+          <span class="material-symbols-outlined text-xs">pending</span> Em análise pela Prefeitura
+        </span>
+        <span class="text-body-sm text-text-secondary">há 45 min</span>
+      </div>
+
+      <!-- Galeria de Imagens da Ocorrência -->
+      <div class="w-full h-48 rounded-md bg-slate-100 overflow-hidden relative border border-light-outline flex items-center justify-center">
+        <svg class="w-full h-full object-cover" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="180" fill="#E2E8F0"></rect>
+          <path d="M 0 130 Q 80 120 160 135 T 320 130" stroke="#CBD5E1" stroke-width="30"></path>
+          <ellipse cx="150" cy="115" rx="55" ry="24" fill="#334155"></ellipse>
+          <ellipse cx="148" cy="113" rx="46" ry="18" fill="#1E293B"></ellipse>
+          <circle cx="215" cy="122" r="14" fill="#334155"></circle>
+          <polygon points="80,140 92,100 104,140" fill="#E63946"></polygon>
+          <polygon points="84,124 92,100 100,124" fill="#FFFFFF"></polygon>
+        </svg>
+        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-semibold">
+          1 de 2 fotos
+        </span>
+      </div>
+
+      <!-- Informações Principais com Botão de Rota -->
+      <div>
+        <div class="flex items-center justify-between text-text-secondary text-body-sm mb-1">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+            <span class="font-medium text-text-primary">Rua das Acácias, nº 240</span>
+            <span>•</span>
+            <span class="text-primary font-semibold">Infraestrutura</span>
+          </div>
+          <!-- Botão Ver Rota até o Local -->
+          <a href="../rota-ocorrencia/RotaOcorrencia.html" class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-primary border border-blue-200 text-xs font-semibold flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-sm">directions</span>
+            <span>Como Chegar</span>
+          </a>
+        </div>
+        <h2 class="font-headline text-headline-md text-text-primary leading-tight mt-1">
+          Cratera no asfalto danificando veículos na descida da rua
+        </h2>
+        <p class="text-body-md text-text-secondary mt-2 leading-relaxed">
+          O buraco aumentou com as chuvas de ontem e já causou furos de pneus em pelo menos 3 carros de moradores. Risco iminente para motociclistas e ciclistas à noite.
+        </p>
+      </div>
+
+      <!-- Morador que Relatou -->
+      <div class="pt-3 border-t border-light-outline/70 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md bg-light-surface-variant text-text-primary flex items-center justify-center font-bold text-xs">
+            <span class="material-symbols-outlined text-base">visibility_off</span>
+          </div>
+          <div>
+            <p class="text-label-sm font-semibold text-text-primary">Morador Anônimo</p>
+            <p class="text-[11px] text-text-secondary">Vizinho cadastrado no Jardim das Flores</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleSupport(this)" class="h-10 px-4 rounded-md bg-secondary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:brightness-105 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          <span id="support-count">48 apoios</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Linha do Tempo de Resolução do Protocolo Oficial -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-xs">
+      <h3 class="font-headline text-subhead-md text-primary font-bold mb-3 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-lg">route</span>
+        Andamento da Demanda
+      </h3>
+
+      <div class="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-light-outline">
+        <!-- Passo 1: Concluído -->
+        <div class="relative">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] text-white">✓</span>
+          <p class="text-label-sm font-semibold text-text-primary">Relato Registrado pelo Morador</p>
+          <p class="text-[11px] text-text-secondary">Hoje às 08:56 • 48 apoios validados</p>
+        </div>
+
+        <!-- Passo 2: Atual (Em Análise) -->
+        <div class="relative">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-warning border-2 border-white animate-pulse"></span>
+          <p class="text-label-sm font-semibold text-amber-800">Encaminhado à Secretaria de Obras</p>
+          <p class="text-[11px] text-text-secondary">Hoje às 09:15 • Protocolo municipal gerado</p>
+        </div>
+
+        <!-- Passo 3: Futuro -->
+        <div class="relative opacity-60">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></span>
+          <p class="text-label-sm font-semibold text-text-secondary">Vistoria e Reparo no Local</p>
+          <p class="text-[11px] text-text-secondary">Previsão: até 48 horas úteis</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Comentários da Comunidade -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-xs">
+      <div class="flex items-center justify-between mb-3 border-b border-light-outline/70 pb-2">
+        <h3 class="font-headline text-subhead-md text-primary font-bold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-lg">chat_bubble</span>
+          Discussão dos Vizinhos (14)
+        </h3>
+        <span class="text-xs text-text-secondary">Mais recentes</span>
+      </div>
+
+      <!-- Lista de Comentários -->
+      <div id="comment-list" class="flex flex-col gap-3">
+        <!-- Comentário 1 -->
+        <div class="flex items-start gap-2.5 pb-3 border-b border-light-outline/60">
+          <div class="w-8 h-8 rounded-md bg-primary text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+            MA
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm font-semibold text-text-primary">Maria Aparecida</span>
+              <span class="text-[10px] text-text-secondary">há 30 min</span>
+            </div>
+            <p class="text-body-sm text-text-secondary mt-0.5">
+              Passei por lá hoje cedo e quase quebrei a suspensão do carro. Colocamos um galho provisório para alertar quem desce a rua.
+            </p>
+          </div>
+        </div>
+
+        <!-- Comentário 2 -->
+        <div class="flex items-start gap-2.5 pb-3 border-b border-light-outline/60">
+          <div class="w-8 h-8 rounded-md bg-emerald-700 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+            RF
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm font-semibold text-text-primary">Roberto Ferreira</span>
+              <span class="text-[10px] text-text-secondary">há 15 min</span>
+            </div>
+            <p class="text-body-sm text-text-secondary mt-0.5">
+              Já apoiei aqui no app. Quanto mais vizinhos apoiarem, mais rápido a equipe de tapa-buraco vem!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra Fixa Inferior para Envio de Novo Comentário -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-4 py-3 shadow-lg">
+    <form class="flex items-center gap-2 max-w-md mx-auto" onsubmit="event.preventDefault(); postComment();">
+      <input type="text" id="input-comment" placeholder="Adicione um comentário ou atualização..." class="h-11 px-3.5 flex-1 rounded-md border border-light-outline bg-background text-text-primary text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+      <button type="submit" class="h-11 px-4 rounded-md bg-primary text-white font-headline text-label-sm flex items-center justify-center hover:opacity-95 active:scale-95 transition-all shadow-xs">
+        <span class="material-symbols-outlined text-xl">send</span>
+      </button>
+    </form>
+  </footer>
+
+  <script>
+    function toggleSupport(btn) {
+      const counter = document.getElementById('support-count');
+      if (btn.classList.contains('bg-secondary')) {
+        btn.classList.remove('bg-secondary');
+        btn.classList.add('bg-emerald-600');
+        counter.innerText = '49 apoios (Apoiado!)';
+      } else {
+        btn.classList.remove('bg-emerald-600');
+        btn.classList.add('bg-secondary');
+        counter.innerText = '48 apoios';
+      }
+    }
+
+    function postComment() {
+      const input = document.getElementById('input-comment');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('comment-list');
+      const newComment = document.createElement('div');
+      newComment.className = 'flex items-start gap-2.5 pb-3 border-b border-light-outline/60 animate-fadeIn';
+      newComment.innerHTML = `
+        <div class="w-8 h-8 rounded-md bg-primary text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+          CE
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-semibold text-text-primary">Carlos Eduardo (Você)</span>
+            <span class="text-[10px] text-text-secondary">agora mesmo</span>
+          </div>
+          <p class="text-body-sm text-text-primary mt-0.5">${text}</p>
+        </div>
+      `;
+      list.prepend(newComment);
+      input.value = '';
+    }
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Perfil — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Contextual Padronizado: Voltar, Título e Salvar (48px / Laranja #E63946 com 12px) -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <!-- Botão Cancelar / Voltar -->
+      <a href="../perfil/PerfilUsuario.html" class="text-label-md font-semibold text-text-secondary hover:text-text-primary px-2 py-1 rounded-md">
+        Cancelar
+      </a>
+
+      <!-- Título Central -->
+      <div class="text-center flex-1">
+        <h1 class="font-headline text-headline-md text-primary">Editar Perfil</h1>
+      </div>
+
+      <!-- Botão Salvar (Destaque em Laranja #E63946 com 12px) -->
+      <button type="button" onclick="saveProfile()" class="h-10 px-4 rounded-md bg-secondary text-white font-headline text-label-md flex items-center justify-center transition-all duration-state-change hover:brightness-105 active:scale-95 shadow-sm">
+        <span id="save-btn-text">Salvar</span>
+        <svg id="save-spinner" class="hidden animate-spin h-4 w-4 text-white ml-1.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo do Formulário de Edição de Perfil -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-5 max-w-md mx-auto w-full">
+
+    <!-- Seção de Troca de Foto de Perfil / Avatar -->
+    <section class="flex flex-col items-center justify-center py-2">
+      <div class="relative group">
+        <div class="w-24 h-24 rounded-md bg-primary text-white flex items-center justify-center text-4xl font-bold shadow-md ring-4 ring-primary/10">
+          <span class="material-symbols-outlined text-5xl">account_circle</span>
+        </div>
+        <button type="button" class="absolute -bottom-2 -right-2 w-9 h-9 rounded-md bg-secondary text-white flex items-center justify-center shadow-md border-2 border-white hover:scale-105 active:scale-95 transition-transform" aria-label="Alterar foto de perfil">
+          <span class="material-symbols-outlined text-lg">photo_camera</span>
+        </button>
+      </div>
+      <p class="text-body-sm text-text-secondary mt-3">Toque na câmera para carregar nova foto</p>
+    </section>
+
+    <!-- Informações Pessoais -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-xs flex flex-col gap-4">
+      <h2 class="font-headline text-subhead-md text-primary font-bold border-b border-light-outline/70 pb-2">
+        Dados do Cidadão
+      </h2>
+
+      <!-- Campo Nome Completo -->
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md font-medium text-text-primary">Nome Completo</span>
+        <input type="text" id="profile-name" value="Carlos Eduardo Mendes" class="h-12 px-4 rounded-md border border-light-outline bg-background text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+      </label>
+
+      <!-- Campo E-mail Cadastrado -->
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md font-medium text-text-primary">E-mail</span>
+        <input type="email" id="profile-email" value="morador.central@bairro.com" class="h-12 px-4 rounded-md border border-light-outline bg-background text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+      </label>
+
+      <!-- Campo Telefone de Contato (Para avisos de emergência) -->
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md font-medium text-text-primary">Telefone / WhatsApp</span>
+        <input type="tel" id="profile-phone" value="(11) 98765-4321" class="h-12 px-4 rounded-md border border-light-outline bg-background text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+      </label>
+    </section>
+
+    <!-- Região e Bairro de Residência / Atuação -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-xs flex flex-col gap-4">
+      <h2 class="font-headline text-subhead-md text-primary font-bold border-b border-light-outline/70 pb-2">
+        Bairro e Localidade Cadastrada
+      </h2>
+
+      <!-- Bairro Principal -->
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md font-medium text-text-primary">Bairro Principal</span>
+        <select id="profile-neighborhood" class="h-12 px-4 rounded-md border border-light-outline bg-background text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+          <option value="jardim-flores" selected>Jardim das Flores &amp; Centro</option>
+          <option value="vila-nova">Vila Nova</option>
+          <option value="parque-ipes">Parque dos Ipês</option>
+          <option value="jardim-paulista">Jardim Paulista</option>
+        </select>
+        <span class="text-[11px] text-text-secondary">Você receberá notificações e enquetes prioritárias deste bairro.</span>
+      </label>
+
+      <!-- Endereço Residencial (Rua e Número) -->
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md font-medium text-text-primary">Endereço Residencial</span>
+        <input type="text" id="profile-street" value="Rua das Acácias, 240 - Apto 32" class="h-12 px-4 rounded-md border border-light-outline bg-background text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+      </label>
+    </section>
+
+    <!-- Preferências de Privacidade Comunitária -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-xs flex flex-col gap-3">
+      <h2 class="font-headline text-subhead-md text-primary font-bold border-b border-light-outline/70 pb-2">
+        Privacidade e Notificações
+      </h2>
+
+      <div class="flex items-center justify-between py-1">
+        <div>
+          <p class="text-label-md font-semibold text-text-primary">Ocultar meu nome por padrão</p>
+          <p class="text-[11px] text-text-secondary">Publicar relatos como &#34;Morador Anônimo&#34;</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only peer">
+          <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between py-1 border-t border-light-outline/60">
+        <div>
+          <p class="text-label-md font-semibold text-text-primary">Alertas urgentes da Defesa Civil</p>
+          <p class="text-[11px] text-text-secondary">Notificações push de enchentes ou temporais</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" checked class="sr-only peer">
+          <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Botão de Salvar Alterações na Base (48px de altura, cor primária #1D3557) -->
+    <button type="button" onclick="saveProfile()" class="h-12 w-full mt-1 rounded-md bg-primary text-light-on-primary font-headline text-subhead-lg flex items-center justify-center shadow-sm hover:opacity-95 active:scale-98 transition-all">
+      <span>Salvar Alterações</span>
+    </button>
+
+  </main>
+
+  <!-- Toast de Sucesso ao Salvar -->
+  <div id="toast-sucesso" class="fixed bottom-6 left-5 right-5 z-50 bg-emerald-700 text-white p-3.5 rounded-md shadow-xl flex items-center justify-between hidden animate-fadeIn">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-2xl">check_circle</span>
+      <div>
+        <p class="text-label-md font-bold">Perfil atualizado com sucesso!</p>
+        <p class="text-[11px] text-white/90">Dados e preferências comunitárias salvas.</p>
+      </div>
+    </div>
+    <span class="material-symbols-outlined text-lg cursor-pointer" onclick="document.getElementById(&#39;toast-sucesso&#39;).classList.add(&#39;hidden&#39;)">close</span>
+  </div>
+
+  <script>
+    function saveProfile() {
+      const btnText = document.getElementById('save-btn-text');
+      const spinner = document.getElementById('save-spinner');
+      const toast = document.getElementById('toast-sucesso');
+
+      btnText.innerText = 'Salvando...';
+      spinner.classList.remove('hidden');
+
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        btnText.innerText = 'Salvar';
+        toast.classList.remove('hidden');
+
+        setTimeout(() => {
+          window.location.href = '../perfil/PerfilUsuario.html';
+        }, 1600);
+      }, 1000);
+    }
+  </script>
+
+
+
+</body></html>

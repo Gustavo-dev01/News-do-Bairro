@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rota até a Ocorrência — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between relative overflow-hidden select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Contextual de Navegação -->
+  <header class="absolute top-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <!-- Botão Voltar -->
+      <a href="../detalhe-ocorrencia/DetalheOcorrencia.html" class="p-1 rounded-md text-text-secondary hover:text-text-primary" aria-label="Voltar para detalhes">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </a>
+
+      <div class="flex-1 text-center">
+        <h1 class="font-headline text-headline-md text-primary">Rota até o Local</h1>
+        <p class="text-[11px] text-text-secondary">Rua das Acácias, nº 240</p>
+      </div>
+
+      <button type="button" class="p-1 text-text-secondary hover:text-text-primary" aria-label="Centralizar minha posição">
+        <span class="material-symbols-outlined text-xl text-primary">my_location</span>
+      </button>
+    </div>
+
+    <!-- Alternador de Modalidade de Deslocamento (A Pé vs De Carro) -->
+    <div class="mt-3 grid grid-cols-2 gap-2 bg-light-surface-variant p-1 rounded-md border border-light-outline/60">
+      <button type="button" id="mode-walk" onclick="setTransportMode(&#39;walk&#39;)" class="py-1.5 px-3 rounded-md bg-surface text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all">
+        <span class="material-symbols-outlined text-base">directions_walk</span>
+        <span>A pé (6 min • 450m)</span>
+      </button>
+
+      <button type="button" id="mode-car" onclick="setTransportMode(&#39;car&#39;)" class="py-1.5 px-3 rounded-md text-text-secondary hover:text-text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-all">
+        <span class="material-symbols-outlined text-base">directions_car</span>
+        <span>Carro (2 min • 600m)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mapa em Tela Cheia com Traçado da Rota -->
+  <main class="w-full h-[884px] relative bg-slate-200 overflow-hidden pt-36 pb-32" data-stitch-vh="h-[884px]===h-screen">
+    <!-- SVG do Mapa Urbano com Linha da Rota Traçada -->
+    <svg class="w-full h-full object-cover" viewBox="0 0 400 700" fill="none">
+      <rect width="400" height="700" fill="#E8ECEF"></rect>
+
+      <!-- Parques -->
+      <path d="M 60 220 C 60 200, 180 200, 180 260 C 180 320, 90 340, 60 300 Z" fill="#D8F3DC" stroke="#B7E4C7" stroke-width="2"></path>
+      <text x="80" y="270" fill="#2D6A4F" font-size="11" font-weight="600" font-family="Inter">Praça das Árvores</text>
+
+      <!-- Vias Públicas -->
+      <path d="M 0 180 L 400 240" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path>
+      <path d="M 120 80 L 160 700" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"></path>
+      <path d="M 280 80 L 250 700" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path>
+      <path d="M 30 420 L 380 400" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></path>
+
+      <!-- Linha Pontilhada de Deslocamento Urbano (Traçado da Rota em Azul Petróleo) -->
+      <path id="route-path" d="M 230 480 L 230 410 L 150 415 L 140 290" stroke="#1D3557" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M 230 480 L 230 410 L 150 415 L 140 290" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"></path>
+    </svg>
+
+    <!-- Marcador de Ponto de Partida (Sua Localização) -->
+    <div class="absolute top-[465px] left-[215px] z-20 flex flex-col items-center">
+      <div class="w-8 h-8 rounded-full bg-blue-600 border-2 border-white shadow-lg flex items-center justify-center text-white ring-4 ring-blue-500/20">
+        <span class="material-symbols-outlined text-base">person_pin</span>
+      </div>
+      <span class="mt-1 px-1.5 py-0.5 rounded-md bg-primary text-white text-[10px] font-bold shadow">Você está aqui</span>
+    </div>
+
+    <!-- Marcador de Destino (Ocorrência / Buraco) -->
+    <div class="absolute top-[260px] left-[125px] z-20 flex flex-col items-center">
+      <div class="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center shadow-xl border-2 border-white ring-4 ring-secondary/30 animate-bounce">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">construction</span>
+      </div>
+      <span class="mt-1 px-2 py-0.5 rounded-md bg-secondary text-white text-[10px] font-bold shadow-md">Local do Buraco</span>
+    </div>
+  </main>
+
+  <!-- Painel Inferior de Navegação Turn-by-Turn com Alertas de Cuidado -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 p-4 shadow-2xl flex flex-col gap-3">
+    <!-- Instrução da Próxima Manobra -->
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-md bg-primary text-white flex items-center justify-center text-2xl flex-shrink-0">
+        <span class="material-symbols-outlined">turn_left</span>
+      </div>
+      <div class="flex-1">
+        <p class="font-headline text-subhead-md text-text-primary leading-tight">
+          Em 120m, vire à esquerda na Rua das Flores
+        </p>
+        <p class="text-body-sm text-text-secondary mt-0.5">
+          Siga em direção à Praça das Árvores • Ponto no nº 240
+        </p>
+      </div>
+    </div>
+
+    <!-- Alerta Preventivo de Segurança -->
+    <div class="bg-amber-50 border border-amber-200 rounded-md p-2.5 flex items-center gap-2 text-amber-800 text-xs font-medium">
+      <span class="material-symbols-outlined text-lg text-warning">warning</span>
+      <span>Atenção: Trânsito em meia pista devido ao buraco aberto.</span>
+    </div>
+
+    <!-- Botões de Ação Final (Iniciar Navegação no Waze/Google Maps ou Voltar) -->
+    <div class="flex items-center gap-2 pt-1">
+      <a href="https://maps.google.com" target="_blank" class="h-12 flex-1 rounded-md bg-primary text-white font-headline text-subhead-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-98 transition-all">
+        <span class="material-symbols-outlined text-xl">navigation</span>
+        <span>Abrir no GPS Externo</span>
+      </a>
+
+      <a href="../detalhe-ocorrencia/DetalheOcorrencia.html" class="h-12 px-4 rounded-md border border-light-outline text-text-secondary font-headline text-label-md flex items-center justify-center hover:bg-light-surface-variant transition-colors">
+        Voltar
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    function setTransportMode(mode) {
+      const walkBtn = document.getElementById('mode-walk');
+      const carBtn = document.getElementById('mode-car');
+
+      if (mode === 'car') {
+        carBtn.className = 'py-1.5 px-3 rounded-md bg-surface text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all';
+        walkBtn.className = 'py-1.5 px-3 rounded-md text-text-secondary hover:text-text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-all';
+      } else {
+        walkBtn.className = 'py-1.5 px-3 rounded-md bg-surface text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all';
+        carBtn.className = 'py-1.5 px-3 rounded-md text-text-secondary hover:text-text-primary font-headline text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-all';
+      }
+    }
+  </script>
+
+
+
+</body></html>

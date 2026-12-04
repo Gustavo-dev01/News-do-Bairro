@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Cadastro — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between p-5 selection:bg-secondary selection:text-white" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top bar do Sistema Mobile -->
+  <header class="w-full flex items-center justify-between pt-2 pb-4 text-xs font-semibold text-text-secondary">
+    <span>09:41</span>
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+      <span class="material-symbols-outlined text-sm">wifi</span>
+      <span class="material-symbols-outlined text-sm">battery_full</span>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal de Autenticação -->
+  <main class="w-full max-w-sm mx-auto my-auto flex flex-col items-center">
+    <!-- Logotipo News do Bairro -->
+    <div class="flex flex-col items-center text-center mb-8">
+      <div class="w-20 h-20 rounded-md bg-primary flex items-center justify-center text-white shadow-md shadow-primary/20 mb-3 relative">
+        <span class="material-symbols-outlined text-4xl" style="font-variation-settings: &#39;FILL&#39; 1;">location_city</span>
+        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-md bg-secondary text-white flex items-center justify-center border-2 border-white">
+          <span class="material-symbols-outlined text-xs">campaign</span>
+        </span>
+      </div>
+      <h1 class="font-headline text-headline-xl text-primary tracking-tight">News do Bairro</h1>
+      <p class="text-body-md text-text-secondary mt-1">Conectando vizinhos, resolvendo nossa cidade.</p>
+    </div>
+
+    <!-- Estado de Erro Visual (Conforme Especificado no Briefing) -->
+    <div id="error-alert" class="w-full mb-5 bg-red-50 border border-red-200 rounded-md p-3.5 flex items-start gap-3 text-error animate-fadeIn transition-all">
+      <span class="material-symbols-outlined text-xl flex-shrink-0 mt-0.5">error</span>
+      <div class="flex-1">
+        <p class="text-label-md font-semibold text-red-800">E-mail ou senha incorretos</p>
+        <p class="text-body-sm text-red-700 mt-0.5">Verifique seus dados ou use &#34;Esqueci minha senha&#34; para recuperar seu acesso comunitário.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;error-alert&#39;).classList.add(&#39;hidden&#39;)" class="text-red-500 hover:text-red-700" aria-label="Fechar alerta">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+
+    <!-- Formulário de Login -->
+    <form class="w-full flex flex-col gap-4" onsubmit="event.preventDefault();">
+      <!-- Campo E-mail -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+        <span data-design-text-token="label-md" class="text-label-md text-text-primary font-medium">E-mail</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-text-secondary text-xl" aria-hidden="true">mail</span>
+          <input id="input-email" type="email" value="morador.central@bairro.com" placeholder="Digite seu e-mail" class="h-12 pl-11 pr-4 w-full rounded-md border border-red-300 bg-surface text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+        </div>
+      </label>
+
+      <!-- Campo Senha -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary font-medium">Senha</span>
+          <a href="#" class="text-label-sm font-semibold text-primary hover:text-secondary transition-colors">
+            Esqueci minha senha
+          </a>
+        </div>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-text-secondary text-xl" aria-hidden="true">lock</span>
+          <input id="input-password" type="password" value="••••••••" placeholder="Digite sua senha de acesso" class="h-12 pl-11 pr-11 w-full rounded-md border border-red-300 bg-surface text-text-primary text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+          <button type="button" class="absolute right-3 text-text-secondary hover:text-text-primary" aria-label="Mostrar senha">
+            <span class="material-symbols-outlined text-xl">visibility_off</span>
+          </button>
+        </div>
+      </label>
+
+      <!-- Botão Principal Entrar (48px de altura, cor primária #1D3557, texto branco, border-radius 12px) -->
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="window.location.href=&#39;../ocorrencias/RelatosComunidade.html&#39;" class="h-12 w-full mt-2 rounded-md bg-primary text-light-on-primary font-headline text-subhead-lg flex items-center justify-center transition-all duration-state-change hover:opacity-95 active:scale-[0.98] shadow-sm">
+        <span data-design-text-token="label-lg">Entrar</span>
+      </button>
+
+      <div class="flex items-center my-2 gap-3">
+        <div class="flex-1 h-px bg-light-outline"></div>
+        <span class="text-label-sm text-text-secondary uppercase tracking-wider font-semibold">ou</span>
+        <div class="flex-1 h-px bg-light-outline"></div>
+      </div>
+
+      <!-- Botão Secundário Criar Nova Conta (48px de altura, border-radius 12px) -->
+      <button type="button" class="h-12 w-full rounded-md border-2 border-primary text-primary font-headline text-subhead-lg bg-surface hover:bg-light-surface-variant flex items-center justify-center transition-all active:scale-[0.98]">
+        <span>Criar nova conta</span>
+      </button>
+    </form>
+
+    <!-- Indicador de Bairro Selecionado -->
+    <div class="mt-8 flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-variant text-text-secondary text-body-sm">
+      <span class="material-symbols-outlined text-sm text-secondary">verified</span>
+      <span>Região ativa: <strong>Jardim das Flores &amp; Centro</strong></span>
+    </div>
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="w-full text-center py-4 text-xs text-text-secondary">
+    <p>News do Bairro © 2026 • Plataforma Cidadã Aberta</p>
+  </footer>
+
+
+
+</body></html>

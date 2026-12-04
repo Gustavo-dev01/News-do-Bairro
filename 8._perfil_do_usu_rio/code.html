@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Usuário — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Padronizado -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-primary text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">person</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary">Meu Perfil Cidadão</h1>
+          <p class="text-body-sm text-text-secondary">Gestão e engajamento local</p>
+        </div>
+      </div>
+      <a href="../notificacoes/CentralNotificacoes.html" class="relative p-2 rounded-md bg-light-surface-variant text-text-primary hover:bg-light-outline/50 transition-colors" aria-label="Notificações">
+        <span class="material-symbols-outlined text-xl">notifications</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Conteúdo do Perfil -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-4 max-w-md mx-auto w-full">
+
+    <!-- Card de Identificação do Usuário -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-sm flex items-center gap-4">
+      <div class="relative">
+        <!-- Avatar Ilustrado -->
+        <div class="w-18 h-18 rounded-md bg-primary text-white flex items-center justify-center text-2xl font-bold shadow-md ring-2 ring-primary/20">
+          <span class="material-symbols-outlined text-4xl">account_circle</span>
+        </div>
+        <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white" title="Morador Verificado">
+          ✓
+        </span>
+      </div>
+
+      <div class="flex-1">
+        <div class="flex items-center gap-2">
+          <h2 class="font-headline text-headline-md text-text-primary">Carlos Eduardo Mendes</h2>
+        </div>
+        <p class="text-body-sm text-text-secondary flex items-center gap-1 mt-0.5">
+          <span class="material-symbols-outlined text-sm text-secondary">home_pin</span>
+          Rua das Acácias, Jardim das Flores
+        </p>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+          Morador Ativo há 2 anos
+        </span>
+      </div>
+    </section>
+
+    <!-- Estatísticas de Participação (Ocorrências enviadas e Enquetes respondidas) -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex flex-col items-center text-center">
+        <div class="w-10 h-10 rounded-md bg-red-50 text-secondary flex items-center justify-center mb-1.5">
+          <span class="material-symbols-outlined text-2xl">campaign</span>
+        </div>
+        <span class="font-headline text-2xl font-bold text-primary tabular-nums">7</span>
+        <span class="text-xs text-text-secondary font-medium">Ocorrências Enviadas</span>
+        <span class="text-[10px] text-emerald-600 font-semibold mt-1">5 já resolvidas</span>
+      </div>
+
+      <div class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex flex-col items-center text-center">
+        <div class="w-10 h-10 rounded-md bg-blue-50 text-primary flex items-center justify-center mb-1.5">
+          <span class="material-symbols-outlined text-2xl">how_to_vote</span>
+        </div>
+        <span class="font-headline text-2xl font-bold text-primary tabular-nums">14</span>
+        <span class="text-xs text-text-secondary font-medium">Enquetes Votadas</span>
+        <span class="text-[10px] text-primary font-semibold mt-1">100% de adesão</span>
+      </div>
+    </section>
+
+    <!-- Atalhos do Sistema (Notificações, Meus Relatos, Contatos Úteis, Configurações) -->
+    <section class="bg-surface rounded-md border border-light-outline overflow-hidden shadow-xs">
+      <div class="divide-y divide-light-outline">
+
+        <!-- Atalho: Meus Relatos -->
+        <a href="../ocorrencias/RelatosComunidade.html" class="p-3.5 flex items-center justify-between hover:bg-light-surface-variant transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-surface-variant text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">format_list_bulleted</span>
+            </div>
+            <div>
+              <p class="font-headline text-subhead-md text-text-primary">Meus Relatos</p>
+              <p class="text-body-sm text-text-secondary">Acompanhar status das 7 ocorrências</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-text-secondary text-lg">chevron_right</span>
+        </a>
+
+        <!-- Atalho: Notificações -->
+        <a href="../notificacoes/CentralNotificacoes.html" class="p-3.5 flex items-center justify-between hover:bg-light-surface-variant transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-surface-variant text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">notifications</span>
+            </div>
+            <div>
+              <p class="font-headline text-subhead-md text-text-primary">Notificações</p>
+              <p class="text-body-sm text-text-secondary">Alertas do bairro e atualizações</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-text-secondary text-lg">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- Atalho: Contatos Úteis (Destaque conforme fluxo de emergência) -->
+        <a href="../emergencia/ContatosUteis.html" class="p-3.5 flex items-center justify-between hover:bg-red-50/50 transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-red-100 text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">emergency</span>
+            </div>
+            <div>
+              <p class="font-headline text-subhead-md text-secondary font-bold">Contatos de Emergência</p>
+              <p class="text-body-sm text-text-secondary">Discagem rápida e concessionárias</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-secondary text-lg">chevron_right</span>
+        </a>
+
+        <!-- Atalho: Configurações e Editar Perfil -->
+        <a href="../editar-perfil/EditarPerfil.html" class="p-3.5 flex items-center justify-between hover:bg-light-surface-variant transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-surface-variant text-text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">settings</span>
+            </div>
+            <div>
+              <p class="font-headline text-subhead-md text-text-primary">Editar Perfil e Configurações</p>
+              <p class="text-body-sm text-text-secondary">Privacidade, bairro padrão, telefone e foto</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-text-secondary text-lg">chevron_right</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Botão de Sair da Conta (Conforme Briefing) -->
+    <a href="../login/Login.html" class="h-12 w-full rounded-md border border-red-200 text-error bg-red-50/60 hover:bg-red-100 font-headline text-subhead-lg flex items-center justify-center gap-2 transition-all active:scale-98">
+      <span class="material-symbols-outlined text-xl">logout</span>
+      <span>Sair da Conta</span>
+    </a>
+
+  </main>
+
+  <!-- Barra de Navegação Inferior (Bottom Navigation Bar com nova sequência) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-2 py-1.5 flex items-center justify-around shadow-md">
+    <!-- Item 1: Ocorrências / Relatos -->
+    <a href="../ocorrencias/RelatosComunidade.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">campaign</span>
+      <span class="text-[11px] mt-0.5">Relatos</span>
+    </a>
+    <!-- Item 2: Mapa -->
+    <a href="../mapa/FeedGeolocalizado.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">map</span>
+      <span class="text-[11px] mt-0.5">Mapa</span>
+    </a>
+    <!-- Item 3: Enquetes -->
+    <a href="../enquetes/ParticipacaoCidada.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">how_to_vote</span>
+      <span class="text-[11px] mt-0.5">Enquetes</span>
+    </a>
+    <!-- Item 4: Contatos Úteis / Emergência -->
+    <a href="../emergencia/ContatosUteis.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-secondary transition-colors">
+      <span class="material-symbols-outlined text-2xl">emergency</span>
+      <span class="text-[11px] mt-0.5">Úteis</span>
+    </a>
+    <!-- Item 5: Perfil (Ativo) -->
+    <a href="../perfil/PerfilUsuario.html" class="flex flex-col items-center py-1 px-3 rounded-md text-primary font-bold">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+      <span class="text-[11px] mt-0.5">Perfil</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

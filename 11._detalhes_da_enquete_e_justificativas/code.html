@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes da Enquete — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Contextual Padronizado -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <!-- Botão Voltar -->
+      <a href="../enquetes/ParticipacaoCidada.html" class="p-1 rounded-md text-text-secondary hover:text-text-primary" aria-label="Voltar para enquetes">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </a>
+
+      <div class="text-center flex-1">
+        <h1 class="font-headline text-headline-md text-primary">Consulta Pública #18</h1>
+        <p class="text-[11px] text-text-secondary font-medium">Orçamento Participativo Municipal</p>
+      </div>
+
+      <button type="button" class="p-1.5 rounded-md text-text-secondary hover:text-text-primary" aria-label="Compartilhar enquete">
+        <span class="material-symbols-outlined text-xl">share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-4 max-w-md mx-auto w-full">
+
+    <!-- Card Principal da Consulta -->
+    <article class="bg-surface rounded-md border border-light-outline p-4 shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+          Enquete Oficial • Votação Aberta
+        </span>
+        <span class="text-body-sm text-text-secondary flex items-center gap-1">
+          <span class="material-symbols-outlined text-xs">timer</span> Encerra em 3 dias
+        </span>
+      </div>
+
+      <div>
+        <h2 class="font-headline text-headline-md text-text-primary leading-snug">
+          Qual praça deve receber revitalização este mês?
+        </h2>
+        <p class="text-body-md text-text-secondary mt-1">
+          A Prefeitura disponibilizou R$ 85.000 do fundo comunitário para a praça mais votada pelos moradores. O projeto inclui novo parquinho com grama sintética, iluminação em LED e academia para idosos.
+        </p>
+      </div>
+
+      <!-- Resumo dos Resultados Votados -->
+      <div class="space-y-3 pt-2">
+        <!-- Opção 1 (Vencedora Atual) -->
+        <div class="p-3.5 rounded-md bg-blue-50/70 border-2 border-primary">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-subhead-md text-primary font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base">check_circle</span>
+              1. Praça das Árvores (Rua das Flores)
+            </span>
+            <span class="text-label-md font-bold text-primary">54%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-primary h-full rounded-full" style="width: 54%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-text-secondary mt-1.5">
+            <span>348 votos de moradores</span>
+            <span class="text-primary font-semibold">Seu voto registrado</span>
+          </div>
+        </div>
+
+        <!-- Opção 2 -->
+        <div class="p-3.5 rounded-md bg-surface border border-light-outline">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-subhead-md text-text-primary">
+              2. Praça dos Ipês (Av. Central)
+            </span>
+            <span class="text-label-md font-bold text-text-secondary">31%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-slate-400 h-full rounded-full" style="width: 31%"></div>
+          </div>
+          <span class="text-[11px] text-text-secondary mt-1 block">202 votos de moradores</span>
+        </div>
+
+        <!-- Opção 3 -->
+        <div class="p-3.5 rounded-md bg-surface border border-light-outline">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-subhead-md text-text-primary">
+              3. Praça da Amizade (Vila Nova)
+            </span>
+            <span class="text-label-md font-bold text-text-secondary">15%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-slate-400 h-full rounded-full" style="width: 15%"></div>
+          </div>
+          <span class="text-[11px] text-text-secondary mt-1 block">97 votos de moradores</span>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-light-outline/70 flex items-center justify-between text-body-sm text-text-secondary">
+        <span class="font-semibold text-text-primary">Total: 647 votos validados</span>
+        <span class="text-emerald-700 font-medium">Auditoria cidadã ativa</span>
+      </div>
+    </article>
+
+    <!-- Seção de Justificativas e Depoimentos dos Moradores -->
+    <section class="bg-surface rounded-md border border-light-outline p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3 border-b border-light-outline/70 pb-2">
+        <h3 class="font-headline text-subhead-md text-primary font-bold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-lg">format_quote</span>
+          Por que os vizinhos votaram assim?
+        </h3>
+        <span class="text-xs text-text-secondary">62 justificativas</span>
+      </div>
+
+      <!-- Thread de Depoimentos -->
+      <div id="justifications-list" class="flex flex-col gap-3">
+
+        <!-- Depoimento 1 -->
+        <div class="p-3 rounded-md bg-light-surface-variant/70 border border-light-outline/60 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-primary text-white text-[10px] font-bold flex items-center justify-center">AS</span>
+              <span class="text-label-sm font-semibold text-text-primary">Ana Souza</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-semibold">Votou na Praça das Árvores</span>
+            </div>
+            <span class="text-[10px] text-text-secondary">há 2h</span>
+          </div>
+          <p class="text-body-sm text-text-primary leading-snug">
+            &#34;A Praça das Árvores é o único espaço verde com sombra natural para as crianças no contraturno escolar. O parquinho atual está com brinquedos enferrujados oferecendo risco.&#34;
+          </p>
+        </div>
+
+        <!-- Depoimento 2 -->
+        <div class="p-3 rounded-md bg-light-surface-variant/70 border border-light-outline/60 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center">CL</span>
+              <span class="text-label-sm font-semibold text-text-primary">Cláudio Lima</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 font-semibold">Votou na Praça dos Ipês</span>
+            </div>
+            <span class="text-[10px] text-text-secondary">ontem</span>
+          </div>
+          <p class="text-body-sm text-text-primary leading-snug">
+            &#34;A Praça dos Ipês fica na avenida principal e atende os idosos que fazem caminhada de manhã cedo. A iluminação de lá é prioritária para segurança.&#34;
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra Fixa Inferior para Adicionar Justificativa de Voto -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-4 py-3 shadow-lg">
+    <form class="flex items-center gap-2 max-w-md mx-auto" onsubmit="event.preventDefault(); submitJustification();">
+      <input type="text" id="input-justification" placeholder="Escreva sua justificativa para o bairro..." class="h-11 px-3.5 flex-1 rounded-md border border-light-outline bg-background text-text-primary text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+      <button type="submit" class="h-11 px-4 rounded-md bg-primary text-white font-headline text-label-sm flex items-center justify-center hover:opacity-95 active:scale-95 transition-all shadow-xs">
+        <span class="material-symbols-outlined text-xl">send</span>
+      </button>
+    </form>
+  </footer>
+
+  <script>
+    function submitJustification() {
+      const input = document.getElementById('input-justification');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('justifications-list');
+      const newCard = document.createElement('div');
+      newCard.className = 'p-3 rounded-md bg-blue-50/80 border border-blue-200 flex flex-col gap-1.5 animate-fadeIn';
+      newCard.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-primary text-white text-[10px] font-bold flex items-center justify-center">CE</span>
+            <span class="text-label-sm font-semibold text-text-primary">Carlos Eduardo (Você)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-200 text-blue-900 font-semibold">Votou na Praça das Árvores</span>
+          </div>
+          <span class="text-[10px] text-text-secondary">agora mesmo</span>
+        </div>
+        <p class="text-body-sm text-text-primary leading-snug">"${text}"</p>
+      `;
+      list.prepend(newCard);
+      input.value = '';
+    }
+  </script>
+
+
+
+</body></html>

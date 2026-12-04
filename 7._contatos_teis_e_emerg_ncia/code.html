@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatos Úteis e Emergência — News do Bairro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D3557',
+        'secondary': '#E63946',
+        'accent': '#E63946',
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'text-primary': '#212529',
+        'text-secondary': '#6C757D',
+        'success': '#2A9D8F',
+        'warning': '#E76F51',
+        'error': '#D90429',
+        'light-primary': '#1D3557',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E63946',
+        'light-on-secondary': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#212529',
+        'light-surface-variant': '#F1F3F5',
+        'light-on-surface-variant': '#687078',
+        'light-outline': '#DEE2E6',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#212529',
+        'dark-primary': '#8EACCD',
+        'dark-on-primary': '#10233D',
+        'dark-secondary': '#FF6B6B',
+        'dark-on-secondary': '#3A0D12',
+        'dark-surface': '#1A222D',
+        'dark-on-surface': '#E9ECEF',
+        'dark-surface-variant': '#243142',
+        'dark-on-surface-variant': '#ADB5BD',
+        'dark-outline': '#3A4B5E',
+        'dark-background': '#0F1620',
+        'dark-on-background': '#F8F9FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'subhead': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'subhead-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'subhead-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-text-primary min-h-[884px] font-body flex flex-col justify-between selection:bg-secondary selection:text-white pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Padronizado -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-light-outline/70 px-4 pt-3 pb-3 shadow-sm">
+    <div class="flex items-center justify-between text-xs font-semibold text-text-secondary mb-2.5">
+      <span>09:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-sm">wifi</span>
+        <span class="material-symbols-outlined text-sm">battery_full</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-secondary text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">emergency</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-primary">Contatos de Emergência</h1>
+          <p class="text-body-sm text-text-secondary">Utilidade pública da nossa região</p>
+        </div>
+      </div>
+      <a href="../notificacoes/CentralNotificacoes.html" class="relative p-2 rounded-md bg-light-surface-variant text-text-primary hover:bg-light-outline/50 transition-colors" aria-label="Notificações">
+        <span class="material-symbols-outlined text-xl">notifications</span>
+      </a>
+    </div>
+
+    <!-- Campo de Busca Rápida: Pesquisa no topo para filtrar números por nome ou serviço -->
+    <div class="mt-3 relative flex items-center">
+      <span class="material-symbols-outlined absolute left-3 text-text-secondary text-xl">search</span>
+      <input type="text" id="search-contacts" placeholder="Buscar telefone por nome, órgão ou serviço..." class="h-11 pl-10 pr-4 w-full rounded-md border border-light-outline bg-background text-text-primary text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+    </div>
+  </header>
+
+  <!-- Conteúdo de Contatos e Serviços -->
+  <main class="flex-1 px-4 py-4 flex flex-col gap-5 max-w-md mx-auto w-full">
+
+    <!-- Destaque Superior de Emergência (Card Vermelho/Laranja com border-radius 12px)
+         Botões de discagem rápida com 1 toque para: PM (190), SAMU (192) e Bombeiros (193) -->
+    <section class="rounded-md bg-gradient-to-br from-secondary to-red-600 text-white p-4 shadow-md">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="material-symbols-outlined text-2xl animate-pulse">crisis_alert</span>
+        <div>
+          <h2 class="font-headline text-subhead-lg font-bold">Emergência Vital (1 Toque)</h2>
+          <p class="text-xs text-white/90">Ligação direta gratuita 24 horas por dia</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <!-- Botão 1: Polícia Militar (190) -->
+        <a href="tel:190" class="h-20 rounded-md bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/20 flex flex-col items-center justify-center p-2 text-center transition-all active:scale-95">
+          <span class="material-symbols-outlined text-2xl mb-1">local_police</span>
+          <span class="text-xs font-bold leading-tight">Polícia Militar</span>
+          <span class="text-sm font-extrabold text-white mt-0.5">190</span>
+        </a>
+
+        <!-- Botão 2: SAMU (192) -->
+        <a href="tel:192" class="h-20 rounded-md bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/20 flex flex-col items-center justify-center p-2 text-center transition-all active:scale-95">
+          <span class="material-symbols-outlined text-2xl mb-1">ambulance</span>
+          <span class="text-xs font-bold leading-tight">SAMU</span>
+          <span class="text-sm font-extrabold text-white mt-0.5">192</span>
+        </a>
+
+        <!-- Botão 3: Corpo de Bombeiros (193) -->
+        <a href="tel:193" class="h-20 rounded-md bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/20 flex flex-col items-center justify-center p-2 text-center transition-all active:scale-95">
+          <span class="material-symbols-outlined text-2xl mb-1">fire_truck</span>
+          <span class="text-xs font-bold leading-tight">Bombeiros</span>
+          <span class="text-sm font-extrabold text-white mt-0.5">193</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Seção de Serviços Locais e Concessionárias:
+         Defesa Civil, Guarda Municipal, Posto de Saúde/UPA, Água/Saneamento, Luz e Zoonoses -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-headline text-subhead-lg text-primary font-bold">Serviços Locais &amp; Concessionárias</h3>
+        <span class="text-xs text-text-secondary">Região Jardim das Flores</span>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Card 1: Defesa Civil -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">warning</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">Defesa Civil Municipal</h4>
+              <p class="text-body-sm text-text-secondary">Enchentes, desabamentos • 199</p>
+            </div>
+          </div>
+          <a href="tel:199" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+        <!-- Card 2: Guarda Municipal -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">security</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">Guarda Civil Municipal</h4>
+              <p class="text-body-sm text-text-secondary">Rondas escolares e praças • 153</p>
+            </div>
+          </div>
+          <a href="tel:153" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+        <!-- Card 3: Posto de Saúde / UPA Local -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">local_hospital</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">UPA 24h Jardim Central</h4>
+              <p class="text-body-sm text-text-secondary">Pronto atendimento • (11) 3456-7800</p>
+            </div>
+          </div>
+          <a href="tel:1134567800" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+        <!-- Card 4: Concessionária de Água e Saneamento -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-sky-100 text-sky-800 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">water_drop</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">Companhia de Água &amp; Esgoto</h4>
+              <p class="text-body-sm text-text-secondary">Vazamentos na rua • 0800 011 9911</p>
+            </div>
+          </div>
+          <a href="tel:08000119911" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+        <!-- Card 5: Concessionária de Luz e Energia -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-amber-100 text-amber-900 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">bolt</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">Companhia de Energia Elétrica</h4>
+              <p class="text-body-sm text-text-secondary">Falta de luz, fios caídos • 0800 727 2120</p>
+            </div>
+          </div>
+          <a href="tel:08007272120" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+        <!-- Card 6: Centro de Zoonoses e Proteção Animal -->
+        <article class="bg-surface rounded-md border border-light-outline p-3.5 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-purple-100 text-purple-800 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">pets</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-subhead-md text-text-primary">Zoonoses &amp; Proteção Animal</h4>
+              <p class="text-body-sm text-text-secondary">Resgate e castrações • (11) 3456-9100</p>
+            </div>
+          </div>
+          <a href="tel:1134569100" class="h-10 px-3.5 rounded-md bg-primary text-white font-headline text-label-sm flex items-center gap-1.5 shadow-xs hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-base">call</span>
+            <span>Ligar</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra de Navegação Inferior (Bottom Navigation Bar com nova sequência) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-light-outline/80 px-2 py-1.5 flex items-center justify-around shadow-md">
+    <!-- Item 1: Ocorrências / Relatos -->
+    <a href="../ocorrencias/RelatosComunidade.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">campaign</span>
+      <span class="text-[11px] mt-0.5">Relatos</span>
+    </a>
+    <!-- Item 2: Mapa -->
+    <a href="../mapa/FeedGeolocalizado.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">map</span>
+      <span class="text-[11px] mt-0.5">Mapa</span>
+    </a>
+    <!-- Item 3: Enquetes -->
+    <a href="../enquetes/ParticipacaoCidada.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">how_to_vote</span>
+      <span class="text-[11px] mt-0.5">Enquetes</span>
+    </a>
+    <!-- Item 4: Contatos Úteis / Emergência (Ativo) -->
+    <a href="../emergencia/ContatosUteis.html" class="flex flex-col items-center py-1 px-3 rounded-md text-secondary font-bold">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">emergency</span>
+      <span class="text-[11px] mt-0.5">Úteis</span>
+    </a>
+    <!-- Item 5: Perfil -->
+    <a href="../perfil/PerfilUsuario.html" class="flex flex-col items-center py-1 px-3 rounded-md text-text-secondary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-2xl">person</span>
+      <span class="text-[11px] mt-0.5">Perfil</span>
+    </a>
+  </nav>
+
+
+
+</body></html>
