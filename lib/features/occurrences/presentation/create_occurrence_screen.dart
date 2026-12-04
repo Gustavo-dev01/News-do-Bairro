@@ -1,10 +1,10 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/widgets/app_cancel_button.dart';
+import '../../../shared/widgets/local_image.dart';
 import '../../../shared/widgets/mobile_container.dart';
 import '../../../shared/widgets/location_picker_screen.dart';
 import '../../../shared/services/location_service.dart';
@@ -381,8 +381,8 @@ class _CreateOccurrenceScreenState extends State<CreateOccurrenceScreen> {
                                 ),
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(9),
-                                  child: Image.file(
-                                    File(_selectedPhotos[i].path),
+                                  child: LocalImage(
+                                    _selectedPhotos[i].path,
                                     fit: BoxFit.cover,
                                     errorBuilder: (_, _, _) => const Icon(
                                       Icons.image,

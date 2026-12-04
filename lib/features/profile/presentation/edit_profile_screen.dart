@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/services/media_picker_service.dart';
 import '../../../shared/widgets/app_cancel_button.dart';
+import '../../../shared/widgets/local_image.dart';
 import '../../../shared/widgets/mobile_container.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -209,11 +209,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               ),
                             ],
                           ),
-                          child: _avatarPath != null && File(_avatarPath!).existsSync()
+                          child: LocalImage.exists(_avatarPath)
                               ? ClipRRect(
                                   borderRadius: BorderRadius.circular(22),
-                                  child: Image.file(
-                                    File(_avatarPath!),
+                                  child: LocalImage(
+                                    _avatarPath!,
                                     fit: BoxFit.cover,
                                     width: 88,
                                     height: 88,

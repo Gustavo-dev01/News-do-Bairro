@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/state/app_state.dart';
 import '../../../shared/services/media_picker_service.dart';
 import '../../../shared/widgets/app_bottom_nav.dart';
+import '../../../shared/widgets/local_image.dart';
 import '../../../shared/widgets/mobile_container.dart';
 
 class UserProfileScreen extends StatefulWidget {
@@ -200,11 +200,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          child: user.avatarPath != null && File(user.avatarPath!).existsSync()
+                          child: LocalImage.exists(user.avatarPath)
                               ? ClipRRect(
                                   borderRadius: BorderRadius.circular(14),
-                                  child: Image.file(
-                                    File(user.avatarPath!),
+                                  child: LocalImage(
+                                    user.avatarPath!,
                                     fit: BoxFit.cover,
                                     width: 64,
                                     height: 64,

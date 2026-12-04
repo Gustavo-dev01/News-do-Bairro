@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -10,6 +11,10 @@ class MediaPickerService {
     BuildContext context, {
     required ImageSource source,
   }) async {
+    // Na web o próprio navegador pede a permissão (câmera/arquivos);
+    // os pedidos nativos do Android/iOS não se aplicam.
+    if (kIsWeb) return _pick(context, source);
+
     PermissionStatus status;
     if (source == ImageSource.camera) {
       status = await Permission.camera.request();
@@ -60,6 +65,10 @@ class MediaPickerService {
       return null;
     }
 
+    return _pick(context, source);
+  }
+
+  static Future<XFile?> _pick(BuildContext context, ImageSource source) async {
     try {
       return await _picker.pickImage(
         source: source,

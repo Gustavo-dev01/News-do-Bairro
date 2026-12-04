@@ -8,6 +8,12 @@ void main() {
     await tester.pumpWidget(NewsDoBairroApp(appState: appState));
     await tester.pumpAndSettle();
 
-    expect(find.text('Relatos do Bairro'), findsOneWidget);
+    // Sem sessão, o app abre na tela de login (e não no feed).
+    expect(find.text('Esqueci minha senha'), findsOneWidget);
+    expect(find.text('Relatos do Bairro'), findsNothing);
+
+    // A conta de demonstração autentica corretamente.
+    expect(appState.login('morador.central@bairro.com', '12345678'), isTrue);
+    expect(appState.isLoggedIn, isTrue);
   });
 }

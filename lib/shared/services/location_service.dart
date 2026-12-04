@@ -1,7 +1,8 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 class LocationResult {
@@ -111,44 +112,40 @@ class LocationService {
     );
 
     try {
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
-      try {
-        final req = await client.getUrl(url).timeout(const Duration(seconds: 6));
-        req.headers.set(HttpHeaders.userAgentHeader, 'com.bairro.news_do_bairro');
-        final res = await req.close().timeout(const Duration(seconds: 6));
-        if (res.statusCode == 200) {
-          final body = await res.transform(utf8.decoder).join();
-          final data = jsonDecode(body) as Map<String, dynamic>;
-          final routes = data['routes'] as List<dynamic>?;
-          if (routes != null && routes.isNotEmpty) {
-            final route = routes.first as Map<String, dynamic>;
-            final geometry = route['geometry'] as Map<String, dynamic>?;
-            final coords = geometry?['coordinates'] as List<dynamic>? ?? const [];
-            final points = coords
-                .map((c) => LatLng((c[1] as num).toDouble(), (c[0] as num).toDouble()))
-                .toList();
+      // No navegador o cabeçalho User-Agent é controlado pelo próprio browser.
+      final headers = kIsWeb
+          ? const <String, String>{}
+          : const {'User-Agent': 'com.bairro.news_do_bairro'};
+      final res = await http.get(url, headers: headers).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200) {
+        final data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+        final routes = data['routes'] as List<dynamic>?;
+        if (routes != null && routes.isNotEmpty) {
+          final route = routes.first as Map<String, dynamic>;
+          final geometry = route['geometry'] as Map<String, dynamic>?;
+          final coords = geometry?['coordinates'] as List<dynamic>? ?? const [];
+          final points = coords
+              .map((c) => LatLng((c[1] as num).toDouble(), (c[0] as num).toDouble()))
+              .toList();
 
-            if (points.length >= 2) {
-              final dist = (route['distance'] as num?)?.toDouble() ?? fallbackDist;
-              final osrmDurationSec = (route['duration'] as num?)?.toDouble();
-              final minutes = driving
-                  ? ((osrmDurationSec != null && osrmDurationSec > 0)
-                      ? (osrmDurationSec / 60).ceil()
-                      : (dist / 500).ceil())
-                  : (dist / 80).ceil();
+          if (points.length >= 2) {
+            final dist = (route['distance'] as num?)?.toDouble() ?? fallbackDist;
+            final osrmDurationSec = (route['duration'] as num?)?.toDouble();
+            final minutes = driving
+                ? ((osrmDurationSec != null && osrmDurationSec > 0)
+                    ? (osrmDurationSec / 60).ceil()
+                    : (dist / 500).ceil())
+                : (dist / 80).ceil();
 
-              final instruction = _extractInstruction(route, dist);
-              return RouteInfo(
-                points: points,
-                distanceMeters: dist,
-                durationMinutes: minutes < 1 ? 1 : minutes,
-                nextInstruction: instruction,
-              );
-            }
+            final instruction = _extractInstruction(route, dist);
+            return RouteInfo(
+              points: points,
+              distanceMeters: dist,
+              durationMinutes: minutes < 1 ? 1 : minutes,
+              nextInstruction: instruction,
+            );
           }
         }
-      } finally {
-        client.close();
       }
     } catch (_) {}
 

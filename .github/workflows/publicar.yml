@@ -1,0 +1,94 @@
+name: Publicar Web e APK
+
+# Roda a cada envio para a branch main, ou manualmente pela aba "Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # criar a Release com o APK
+  pages: write      # publicar no GitHub Pages
+  id-token: write   # exigido pelo deploy do GitHub Pages
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.44.0'
+
+jobs:
+  testes:
+    name: Análise e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  web:
+    name: Build Web
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # O site fica em https://<usuario>.github.io/<repositorio>/
+      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+      # Permite abrir links diretos (ex.: /ocorrencias) sem erro 404.
+      - run: cp build/web/index.html build/web/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  publicar-web:
+    name: Publicar no GitHub Pages
+    needs: web
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  apk:
+    name: Build APK Android
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: mv build/app/outputs/flutter-apk/app-release.apk news-do-bairro.apk
+      - name: Publicar Release com o APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: News do Bairro - versão de teste ${{ github.run_number }}
+          body: |
+            APK de teste gerado automaticamente a partir do commit ${{ github.sha }}.
+            Para instalar: baixe o arquivo news-do-bairro.apk no celular Android e permita a instalação de "fontes desconhecidas".
+          prerelease: true
+          files: news-do-bairro.apk
