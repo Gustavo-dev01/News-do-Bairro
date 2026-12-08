@@ -92,6 +92,7 @@ class _CreateAnnouncementScreenState extends State<CreateAnnouncementScreen> {
     final user = widget.appState.user;
 
     return MobileContainer(
+      maxWidth: 780,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

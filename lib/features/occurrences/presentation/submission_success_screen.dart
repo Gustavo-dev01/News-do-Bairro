@@ -64,6 +64,8 @@ class _SubmissionSuccessScreenState extends State<SubmissionSuccessScreen>
         : null;
 
     return MobileContainer(
+      maxWidth: 540,
+      useCardLayout: true,
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(

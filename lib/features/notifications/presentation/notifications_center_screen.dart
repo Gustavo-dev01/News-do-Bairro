@@ -68,6 +68,7 @@ class _NotificationsCenterScreenState extends State<NotificationsCenterScreen> {
     final semanaList = notifications.where((n) => n.section != 'Hoje').toList();
 
     return MobileContainer(
+      maxWidth: 820,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

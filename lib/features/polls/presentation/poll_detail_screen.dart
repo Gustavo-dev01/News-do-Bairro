@@ -69,6 +69,7 @@ class _PollDetailScreenState extends State<PollDetailScreen> {
     );
 
     return MobileContainer(
+      maxWidth: 860,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

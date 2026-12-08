@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../state/app_state.dart';
+import '../theme/app_theme.dart';
+import '../../shared/widgets/mobile_container.dart';
+import '../../shared/widgets/web_top_nav.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/occurrences/presentation/occurrences_feed_screen.dart';
@@ -40,7 +43,25 @@ GoRouter createRouter(AppState appState) {
       ),
       // Shell com IndexedStack mantém todas as abas vivas em memória (troca instantânea).
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => navigationShell,
+        builder: (context, state, navigationShell) {
+          if (!isDesktopLayout(context)) return navigationShell;
+          return Material(
+            color: AppColors.background,
+            child: Column(
+              children: [
+                WebTopNav(
+                  currentIndex: navigationShell.currentIndex,
+                  onSelectBranch: (index) => navigationShell.goBranch(
+                    index,
+                    initialLocation: index == navigationShell.currentIndex,
+                  ),
+                  appState: appState,
+                ),
+                Expanded(child: navigationShell),
+              ],
+            ),
+          );
+        },
         branches: [
           StatefulShellBranch(
             preload: true,

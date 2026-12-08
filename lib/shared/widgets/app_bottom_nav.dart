@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
+import 'mobile_container.dart';
 
 class AppBottomNav extends StatelessWidget {
   final int currentIndex;
@@ -34,6 +35,8 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isDesktopLayout(context)) return const SizedBox.shrink();
+
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.surface,

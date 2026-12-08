@@ -82,11 +82,13 @@ class _CitizenPollsScreenState extends State<CitizenPollsScreen> {
             ],
           ),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-              onPressed: () => context.push('/notificacoes'),
-            ),
-            const SizedBox(width: 8),
+            if (!isDesktopLayout(context)) ...[
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
+                onPressed: () => context.push('/notificacoes'),
+              ),
+              const SizedBox(width: 8),
+            ],
           ],
         ),
         body: ListView.builder(

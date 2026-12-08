@@ -73,6 +73,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return MobileContainer(
+      maxWidth: 460,
+      useCardLayout: true,
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SingleChildScrollView(

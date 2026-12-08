@@ -232,6 +232,7 @@ class _CreateOccurrenceScreenState extends State<CreateOccurrenceScreen> {
   @override
   Widget build(BuildContext context) {
     return MobileContainer(
+      maxWidth: 780,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

@@ -161,11 +161,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             ],
           ),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-              onPressed: () => context.push('/notificacoes'),
-            ),
-            const SizedBox(width: 8),
+            if (!isDesktopLayout(context)) ...[
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
+                onPressed: () => context.push('/notificacoes'),
+              ),
+              const SizedBox(width: 8),
+            ],
           ],
         ),
         body: ListView(
@@ -367,12 +369,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             const SizedBox(height: 20),
 
             // Navigation shortcuts
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
+            Material(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.outline),
+                side: const BorderSide(color: AppColors.outline),
               ),
+              clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
                   _buildShortcutTile(

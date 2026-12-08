@@ -94,6 +94,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return MobileContainer(
+      maxWidth: 520,
+      useCardLayout: true,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

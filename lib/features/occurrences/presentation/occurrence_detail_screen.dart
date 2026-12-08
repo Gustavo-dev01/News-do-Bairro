@@ -85,6 +85,7 @@ class _OccurrenceDetailScreenState extends State<OccurrenceDetailScreen> {
     );
 
     return MobileContainer(
+      maxWidth: 860,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

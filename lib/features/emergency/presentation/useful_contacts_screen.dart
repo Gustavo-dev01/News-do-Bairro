@@ -201,11 +201,13 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
             ],
           ),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-              onPressed: () => context.push('/notificacoes'),
-            ),
-            const SizedBox(width: 8),
+            if (!isDesktopLayout(context)) ...[
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
+                onPressed: () => context.push('/notificacoes'),
+              ),
+              const SizedBox(width: 8),
+            ],
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(56),

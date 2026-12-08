@@ -1,134 +1,94 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+
+const double kDesktopBreakpoint = 800.0;
+
+bool isDesktopLayout(BuildContext context) =>
+    MediaQuery.sizeOf(context).width >= kDesktopBreakpoint;
 
 class MobileContainer extends StatelessWidget {
   final Widget child;
   final bool showStatusBar;
+  final double maxWidth;
+  final bool fullWidth;
+  final bool useCardLayout;
 
   const MobileContainer({
     super.key,
     required this.child,
     this.showStatusBar = true,
+    this.maxWidth = 960,
+    this.fullWidth = false,
+    this.useCardLayout = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.sizeOf(context).width <= 500) {
+    if (!isDesktopLayout(context)) {
       return SafeArea(
         top: false,
         bottom: true,
         child: child,
       );
     }
-    return LayoutBuilder(
-      builder: (context, constraints) {
 
-        // On desktop/tablet/web widescreen: render as an Android smartphone frame!
-        return Container(
-          color: const Color(0xFF0F172A), // Dark slate desk background
-          child: Center(
-            child: Container(
-              width: 412,
-              height: 890,
-              margin: const EdgeInsets.symmetric(vertical: 24),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(44),
-                border: Border.all(
-                  color: const Color(0xFF334155),
-                  width: 10,
+    if (fullWidth) {
+      return child;
+    }
+
+    if (useCardLayout) {
+      return ColoredBox(
+        color: AppColors.background,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final maxCardHeight =
+                math.max(320.0, math.min(constraints.maxHeight - 40, 740.0));
+            return Center(
+              child: Container(
+                constraints: BoxConstraints(
+                  maxWidth: maxWidth,
+                  maxHeight: maxCardHeight,
                 ),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black54,
-                    blurRadius: 36,
-                    spreadRadius: 4,
-                    offset: Offset(0, 18),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(34),
-                child: Column(
-                  children: [
-                    // Android Camera Punch-hole & Simulated Status Bar
-                    if (showStatusBar) const _AndroidStatusBar(),
-                    // Screen Body
-                    Expanded(child: child),
-                    // Android Gesture Navigation Bar pill
-                    const _AndroidHomeIndicator(),
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.outline),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x0F0F172A),
+                      blurRadius: 24,
+                      offset: Offset(0, 8),
+                    ),
                   ],
                 ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: child,
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    }
+
+    return ColoredBox(
+      color: AppColors.background,
+      child: Center(
+        child: Container(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          decoration: BoxDecoration(
+            border: Border.symmetric(
+              vertical: BorderSide(
+                color: AppColors.outline.withValues(alpha: 0.6),
               ),
             ),
           ),
-        );
-      },
-    );
-  }
-}
-
-class _AndroidStatusBar extends StatelessWidget {
-  const _AndroidStatusBar();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 38,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      color: Colors.white,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            '09:41',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-              fontFamily: 'sans-serif',
-            ),
-          ),
-          // Camera punch-hole
-          Container(
-            width: 12,
-            height: 12,
-            decoration: const BoxDecoration(
-              color: Color(0xFF1E293B),
-              shape: BoxShape.circle,
-            ),
-          ),
-          const Row(
-            children: [
-              Icon(Icons.signal_cellular_alt, size: 14, color: AppColors.textPrimary),
-              SizedBox(width: 4),
-              Icon(Icons.wifi, size: 14, color: AppColors.textPrimary),
-              SizedBox(width: 4),
-              Icon(Icons.battery_full, size: 15, color: AppColors.textPrimary),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AndroidHomeIndicator extends StatelessWidget {
-  const _AndroidHomeIndicator();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 20,
-      width: double.infinity,
-      color: AppColors.surface,
-      alignment: Alignment.center,
-      child: Container(
-        width: 90,
-        height: 4,
-        decoration: BoxDecoration(
-          color: const Color(0xFF94A3B8),
-          borderRadius: BorderRadius.circular(2),
+          child: child,
         ),
       ),
     );

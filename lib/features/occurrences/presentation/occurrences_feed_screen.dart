@@ -297,28 +297,30 @@ class _OccurrencesFeedScreenState extends State<OccurrencesFeedScreen> {
             ],
           ),
           actions: [
-            Stack(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-                  onPressed: () => context.push('/notificacoes'),
-                ),
-                if (widget.appState.unreadNotificationCount > 0)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      width: 9,
-                      height: 9,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondary,
-                        shape: BoxShape.circle,
+            if (!isDesktopLayout(context)) ...[
+              Stack(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
+                    onPressed: () => context.push('/notificacoes'),
+                  ),
+                  if (widget.appState.unreadNotificationCount > 0)
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: Container(
+                        width: 9,
+                        height: 9,
+                        decoration: const BoxDecoration(
+                          color: AppColors.secondary,
+                          shape: BoxShape.circle,
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(width: 8),
+                ],
+              ),
+              const SizedBox(width: 8),
+            ],
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(88),
@@ -376,17 +378,24 @@ class _OccurrencesFeedScreenState extends State<OccurrencesFeedScreen> {
                           ),
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceVariant,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: [
-                            _buildSortChip('recent', 'Recentes'),
-                            _buildSortChip('supported', 'Mais Apoiados'),
-                          ],
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerRight,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceVariant,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              children: [
+                                _buildSortChip('recent', 'Recentes'),
+                                _buildSortChip('supported', 'Mais Apoiados'),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -469,6 +478,7 @@ class _OccurrencesFeedScreenState extends State<OccurrencesFeedScreen> {
                 },
               ),
         floatingActionButton: FloatingActionButton(
+          heroTag: 'feed_create_fab',
           onPressed: _showCreateFabOptions,
           backgroundColor: AppColors.secondary,
           elevation: 4,

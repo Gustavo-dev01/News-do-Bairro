@@ -192,6 +192,7 @@ class _MapFeedScreenState extends State<MapFeedScreen> {
     }).toList();
 
     return MobileContainer(
+      fullWidth: true,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
@@ -227,11 +228,13 @@ class _MapFeedScreenState extends State<MapFeedScreen> {
             ],
           ),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-              onPressed: () => context.push('/notificacoes'),
-            ),
-            const SizedBox(width: 8),
+            if (!isDesktopLayout(context)) ...[
+              IconButton(
+                icon: const Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
+                onPressed: () => context.push('/notificacoes'),
+              ),
+              const SizedBox(width: 8),
+            ],
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(56),
@@ -471,6 +474,7 @@ class _MapFeedScreenState extends State<MapFeedScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton(
+          heroTag: 'map_create_fab',
           onPressed: () => context.push('/criar-ocorrencia'),
           backgroundColor: AppColors.secondary,
           elevation: 4,

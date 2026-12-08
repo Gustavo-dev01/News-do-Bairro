@@ -182,6 +182,7 @@ class _OccurrenceRouteScreenState extends State<OccurrenceRouteScreen> {
     final routePoints = active?.points ?? [_origin, _destination];
 
     return MobileContainer(
+      fullWidth: true,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

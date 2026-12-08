@@ -153,6 +153,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return MobileContainer(
+      maxWidth: 720,
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
